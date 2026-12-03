@@ -108,10 +108,15 @@ function renderExams() {
 
   if (exams.length === 0) {
     container.innerHTML = '<p class="empty-state">No exams yet. Add one below.</p>';
+    // Still refresh the picker so deleted topics disappear.
+    if (typeof populateTopicPicker === "function") populateTopicPicker();
     return;
   }
 
   container.innerHTML = exams.map(renderExamCard).join("");
+
+  // Keep the topic picker in the timer section in sync after every mutation.
+  if (typeof populateTopicPicker === "function") populateTopicPicker();
 }
 
 // ── Mutations ─────────────────────────────────────────────────────────────
