@@ -12,10 +12,19 @@
   </header>
 
   <main class="layout">
-    <!-- Planner section — built in Phase 2 -->
+    <!-- Planner section -->
     <section id="planner-section" class="card">
       <h2>Study Planner</h2>
-      <p class="empty-state">No exams yet. Add one to get started.</p>
+
+      <!-- Exam list — rendered by renderExams() -->
+      <div id="exam-list"></div>
+
+      <!-- Add-exam form -->
+      <form id="add-exam-form" class="form-row" style="margin-top:1rem;padding-top:0.75rem;border-top:1px solid var(--border)">
+        <input type="text"  id="exam-name" placeholder="Exam name"  aria-label="Exam name"  required />
+        <input type="date"  id="exam-date"                           aria-label="Exam date"  required />
+        <button type="submit">Add Exam</button>
+      </form>
     </section>
 
     <!-- Timer section — built in Phase 3 -->
