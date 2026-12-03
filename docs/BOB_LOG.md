@@ -6,7 +6,7 @@
 
 ## Entry template (Structured according to portfolio evidence requirements (05, slide 30)):
 
-### Session N - *date*, *title*
+### Entry N - *date*, *title*
 **Mode(s) used:** Ask / Plan / Agent\
 **Bobcoins:** before ___ → after ___
 
