@@ -115,3 +115,41 @@ Bob first created a to-do list of 5 steps, which I approved, then completed them
 **5. My own contribution & reflection**\
 - Reviewed and approved every file individually, ran all tests myself, and verified the no-server setup in the browser
 - Reflection: approving files one by one took longer than "approve for task", but it meant I actually saw and understood every file.
+
+### Entry 4 – Agent – Phase 2: Study planner
+**Mode(s) used:** Agent\
+**Bobcoins (total used):** 1.08/50.00 → 2.11/50.00\
+**Evidence:** `screenshots/04-agent/04*-agent.png`, full chat in `docs/bob-chats/04-agent.md`
+
+**1. Task I gave Bob and why**\
+Prompt:
+> Please implement Phase 2 from docs/PLAN.md: create the full planner in js/planner.js with all the planner functions listed in the plan, and add the add-exam form and add-topic form to the planner section in index.html. Enable adding, ticking and deleting exams and topics, show days left, the progress bar, sorting by date, and the overdue and upcoming highlights. Call renderExams() when the page loads. Only do Phase 2; don't start on the timer. When you're done, summarise what you created and tell me how to run the planner tests.
+
+Phase 2 builds the main feature on top of the storage layer from Phase 1.
+
+**2. What Bob produced**
+- A to-do list of 4 steps
+- `js/planner.js`: all nine planner functions from the plan, plus an `escHtml()` helper that escapes HTML characters in names, and event delegation (one listener on the exam list that handles all topic and delete actions)
+- `index.html`: exam list container and add-exam form with `required` on both inputs
+- Bob noticed by itself that renderExams() was already called on DOMContentLoaded in planner.js and skipped adding a second call to index.html
+- A summary and console tests
+
+**3. How I checked it (testing / evidence)**
+- Reviewed planner.js and index.html before approving: functions matched the plan, no import/export, uses loadExams/saveExams, no timer code yet, all oof the ids that planner.js needs exist in index.html
+- Ran the planner console tests in the browser: all passed
+- Ran 13 manual checks (see TESTING.md): all passed.
+- all data survives a page reload
+
+**4. What I corrected or rejected**
+- Bob tried to run the tests with Node.js, which isn't installed (exit code 127), then wanted to search for it. I rejected this and asked Bob to skip Node, because the app runs in the browser and the console tests can be used instead.
+- Noted for my own improvements:
+  - empty topic names are silently ignored (no message)
+  - deleting an exam has no confirmation dialogue
+  - some styles are written inline in JavaScript/HTML instead of style.css
+
+**5. My own contribution & reflection**
+- Reviewed each file before approving, ran all tests myself, recorded the results in docs/TESTING.md
+- Key concepts I now understand:
+    - Every action follows the same cycle: load the data, change it, save it, then redraw the list
+    - Sorting works on the date text directly, since the YYYY-MM-DD format puts dates in the right order alphabetically
+- Reflection: rejecting the Node test was good - teh browser tests were faster
