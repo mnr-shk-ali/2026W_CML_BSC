@@ -24,7 +24,7 @@
 ### Entry 1 - Storage Options
 **Mode(s) used:** Ask\
 **Bobcoins:** before 0.00/50.00 → after 0.017/50.00\
-**Evidence:** `screenshots/01-ask-storage.png`, `docs/bob-chats/01-ask-storage.md`
+**Evidence:** `screenshots/01-ask/01-ask-storage.png`, `docs/bob-chats/01-ask-storage.md`
 
 **1. Task I gave Bob and why**\
 I asked Bob to tell me the storage options I could use for my webapp and list the pros and cons, and recommend one.
@@ -49,7 +49,7 @@ I made the final decision and recorded it in AGENTS.md in a new 'Data' point.
 ### Entry 2 – Plan – Planning Study Hub
 **Mode(s) used:** Plan
 **Bobcoins used:** 0.017/50.00 → 0.597/50.00\
-**Evidence:** `screenshots/02*-plan.png`, full chat in `docs/bob-chats/02-plan.md`, result in `docs/PLAN.md`
+**Evidence:** `screenshots/02-plan/02*-plan.png`, full chat in `docs/bob-chats/02-plan.md`, result in `docs/PLAN.md`
 
 **1. Task I gave Bob and why**\
 I planned the whole app before writing any code, so later Agent prompts could be small and precise. Instead of one big prompt, I went step by step in one chat:
@@ -82,7 +82,7 @@ I planned the whole app before writing any code, so later Agent prompts could be
 ### Entry 3 – Agent – Phase 1: Storage layer, HTML, styles
 **Mode(s) used:** Agent\
 **Bobcoins (total used):** 0.597/50.00 → 1.08/50.00\
-**Evidence:** `screenshots/03*-agent.png`, full chat in `docs/bob-chats/03-agent.md`
+**Evidence:** `screenshots/03-agent/03*-agent.png`, full chat in `docs/bob-chats/03-agent.md`
 
 **1. Task I gave Bob and why**\
 Prompt:
@@ -129,7 +129,7 @@ Phase 2 builds the main feature on top of the storage layer from Phase 1.
 
 **2. What Bob produced**
 - A to-do list of 4 steps
-- `js/planner.js`: all nine planner functions from the plan, plus an `escHtml()` helper that escapes HTML characters in names, and event delegation (one listener on the exam list that handles all topic and delete actions)
+- `js/planner.js`: all nine planner functions from the plan, plus an `escHtml()` helper that escapes HTML characters in names, and event delegation (listeners on the exam list for submit, click and change events that handle all topic and delete actions)
 - `index.html`: exam list container and add-exam form with `required` on both inputs
 - Bob noticed by itself that renderExams() was already called on DOMContentLoaded in planner.js and skipped adding a second call to index.html
 - A summary and console tests
@@ -156,10 +156,9 @@ Phase 2 builds the main feature on top of the storage layer from Phase 1.
 
 
 ### Entry 5 – Agent – Phase 3: Pomodoro timer
-
 **Mode(s) used:** Agent  
 **Bobcoins (total used):** 2.11/50.00 → 2.91/50.00  
-**Evidence:** `screenshots/05-agent/*`, chat in `docs/bob-chats/05-agent.md`, commits for timer.js, index.html and planner.js
+**Evidence:** `screenshots/05-agent/05*-agent.png`, chat in `docs/bob-chats/05-agent.md`, commits for timer.js, index.html and planner.js
 
 **1. Task I gave Bob and why**
 Prompt:
