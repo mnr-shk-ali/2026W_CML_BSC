@@ -78,3 +78,40 @@ I planned the whole app before writing any code, so later Agent prompts could be
 **5. My own contribution & reflection**
 - Decided the features, the build order, and the answers to Bob's questions: overdue highlight for past exams, delete button for topics, deleteTopic in Phase 2
 - Reflection: splitting the plan into several prompts made each answer easier to check, and Bob's validation questions made me think about details (past dates, deleted topics) I wouldn't have considered.
+
+### Entry 3 – Agent – Phase 1: Storage layer, HTML, styles
+**Mode(s) used:** Agent\
+**Bobcoins (total used):** 0.597/50.00 → 1.08/50.00\
+**Evidence:** `screenshots/03*-agent.png`, full chat in `docs/bob-chats/03-agent.md`
+
+**1. Task I gave Bob and why**\
+Prompt:
+> Start implementing Phase 1 from docs/PLAN.md: create js/storage.js with loadExams, saveExams and generateId, the index.html shell with both section placeholders and the three script tags in the right order, and style.css with the layout and basic styles from the plan. Also create js/planner.js and js/timer.js as empty placeholder files with just a comment, so the page loads without missing-file errors. Only do Phase 1; don't start on the planner or timer logic yet. When you're done, summarise what you created and tell me how to run the storage tests.
+
+I started with the data layer, as agreed in the plan, so the planner and timer can build on working storage. I limited the task to Phase 1 to keep each change small and easy to review.
+
+**2. What Bob produced**\
+Bob first created a to-do list of 5 steps, which I approved, then completed them one by one
+- `js/storage.js`: loadExams (with try/catch for missing or corrupt data), saveExams, generateId
+- `index.html`: header, two sections (planner and timer) with empty-state messages, three plain script tags at the end of the body in the order storage → planner → timer
+- `style.css`: colour variables from the plan, reset, two-column grid (3fr/2fr) that stacks below 700px, and styles prepared for Phase 2 (exam cards, progress bar, topic list, buttons, forms)
+- `js/planner.js` and `js/timer.js` as one-line placeholders
+- A summary and instructions for running the storage tests
+
+**3. How I checked it (testing / evidence)**
+- Reviewed each file before approving it (approved one at a time, not "for task"):
+  - no `import`/`export` and no `type="module"` (would break when opening the file directly)
+  - no links to the internet
+  - the three functions and colours match PLAN.md
+- Opened index.html by double-clicking it: the page loaded with no console errors, which verifies the decision to use plain script tags instead of ES modules
+- Ran the storage console test (with backup and restore of real data): passed, only "storage tests done – real data restored"
+- Made the window narrow: planner and timer stack vertically as planned
+- Results recorded in docs/TESTING.md
+
+**4. What I corrected or rejected**
+- Nothing rejected in this step; all files matched the plan
+- Noted for later: some colours in style.css are hard-coded (e.g. the button hover colour and badge backgrounds) instead of using the CSS variables. Might have to manually fix later.
+
+**5. My own contribution & reflection**\
+- Reviewed and approved every file individually, ran all tests myself, and verified the no-server setup in the browser
+- Reflection: approving files one by one took longer than "approve for task", but it meant I actually saw and understood every file.
