@@ -1,9 +1,9 @@
 ### Phase 1: Storage, HTML shell, styles
 |#|Test|Expected|Result|
 |---|---|---|---|
-|1|Open index.html by double-click (no server)|Page loads, no console errors|✅ Passed|
-|2|Storage console test (save/load, overwrite, restore)|"storage tests done – real data restored", no assertion failures|✅ Passed|
-|3|Narrow window|Planner and timer stack vertically|✅ Passed|
+|1|Open index.html by double-click (no server)|Page loads, no console errors|✅ Pass|
+|2|Storage console test (save/load, overwrite, restore)|"storage tests done – real data restored", no assertion failures|✅ Pass|
+|3|Narrow window|Planner and timer stack vertically|✅ Pass|
 
 ### Phase 2 – Study planner
 |#|Test|Expected|Result |
@@ -22,3 +22,20 @@
 |12|Reload the page|All exams, topics and ticks still there|✅ Pass|
 |13|Add exam with a very long name|Layout doesn't break|✅ Pass|
 |14|Browser console after all tests|No red errors|✅ Pass|
+
+## Phase 3 – Pomodoro timer
+|#|Test|Expected|Result|
+|---|---|---|---|
+|1|formatTime console tests (65 s, 0 s, 600 s)|No assertion failures|✅ Pass|
+|2|Fresh page, no topic selected|Start disabled, display 25:00|✅ Pass|
+|3|Select a topic|Start enabled|✅ Pass|
+|4|Dropdown with two exams|Topics grouped under each exam name|✅ Pass|
+|5|Click Start|Countdown runs, topic picker disabled|✅ Pass|
+|6|Pause|Time freezes|✅ Pass|
+|7|Start after pause|Continues from paused time|✅ Pass|
+|8|Reset|Back to 25:00, picker enabled, no session counted|✅ Pass|
+|9|Speed-up snippet in console, then Start|Display 00:10, counts down quickly|✅ Pass|
+|10|Focus phase reaches 0|Session badge appears on the topic|✅ Pass|
+|11|Phase switch|Label changes Focus → Break → Focus|✅ Pass|
+|12|Reload after a recorded session|Session count still there|✅ Pass|
+|13|Browser console after all tests|No errors or warnings|✅ Pass|

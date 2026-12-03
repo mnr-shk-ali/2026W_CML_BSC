@@ -153,3 +153,45 @@ Phase 2 builds the main feature on top of the storage layer from Phase 1.
     - Every action follows the same cycle: load the data, change it, save it, then redraw the list
     - Sorting works on the date text directly, since the YYYY-MM-DD format puts dates in the right order alphabetically
 - Reflection: rejecting the Node test was good - teh browser tests were faster
+
+
+### Entry 5 – Agent – Phase 3: Pomodoro timer
+
+**Mode(s) used:** Agent  
+**Bobcoins (total used):** 2.11/50.00 → 2.91/50.00  
+**Evidence:** `screenshots/05-agent/*`, chat in `docs/bob-chats/05-agent.md`, commits for timer.js, index.html and planner.js
+
+**1. Task I gave Bob and why**
+Prompt:
+> Please implement Phase 3 from docs/PLAN.md: create the Pomodoro timer in js/timer.js with all the timer functions listed in the plan, and replace the placeholder in the timer section of index.html with the topic picker, the time display and the Start, Pause and Reset buttons. Refresh the topic picker on page load and whenever exams or topics change, as described in the plan. How can I test the timer without waiting 25 minutes? Please build it so that's easy to do. Only change the timer section in index.html and only what is needed in planner.js. Don't use Node for testing; I'll test in the browser. When you're done, summarise what you created and tell me how to test it.
+
+The timer is the second main feature. I added "Don't use Node" because of the problem in Phase 2. I also wanted to find a way to test the timer efficiently without having to wait 25 minutes for a full session.
+
+**2. What Bob produced**
+
+- A to-do list of 4 steps
+- `js/timer.js`: all nine timer functions from the plan plus private helpers; adjustable TICK_MS, FOCUS_DURATION and BREAK_DURATION variables for fast testing from the console
+- `index.html`: added a topic picker, phase label, time display and Start/Pause/Reset buttons in the timer section
+- `js/planner.js`: two calls to populateTopicPicker() in renderExams()
+    - I learned that the planner still works if timer.js is missing as it is guarded by a typeof check
+- A summary, a console snippet to speed up the timer, and a test checklist
+
+**3. How I checked it (testing / evidence)**
+
+- Reviewed timer.js, index.html and planner.js before approving: plan functions present, no import/export, all six element ids needed by timer.js exist, planner.js change limited to the picker refresh ("only what is needed")
+- Compared Bob's summary with the real file: it said timer.js had 154 lines and two private helpers; the file actually has 212 lines and three helpers. 
+    - A small inaccuracy, but a reminder to check claims against the code.
+- Ran the formatTime console tests: passed
+- Ran 12 manual checks (see TESTING.md), including a fast full session using the console speed-up suggested by Bob: all passed
+- Browser console: 0 errors, 0 warnings
+
+**4. What I corrected or rejected**
+
+- I had planned to fix duplicate topic names in the dropdown myself, but Bob already solved it by grouping topics under their exam name (optgroup).
+- Accepted Bob's extra CSS step after checking it wouldn't change existing styles; in the end Bob made no CSS changes and instead used inline styles. Will clean it up myself.
+
+**5. My own contribution & reflection**
+
+- Reviewed every file, compared Bob's summary with the actual code, ran all tests myself.
+- Key ideas I now understand: the timer keeps its state in three variables (running interval, seconds remaining, focus or break); setInterval calls tick() every second and clearInterval stops it; a session is only recorded when a focus phase ends; planner.js checks that populateTopicPicker exists before calling it because timer.js loads afterwards
+- Reflection: asking "how can I test this without waiting?" instead of telling Bob how to do it gave a better solution than I expected (a speed setting instead of just shorter durations). The fast loop also showed me that the timer auto-starts the next phase.
