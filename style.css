@@ -1,0 +1,236 @@
+/* style.css — Study Hub layout and base styles */
+
+/* ── CSS custom properties ───────────────────────────────────────────── */
+:root {
+  --accent:     #5C6BC0;
+  --overdue:    #E53935;
+  --upcoming:   #FB8C00;
+  --bg:         #F5F5F5;
+  --card:       #FFFFFF;
+  --text:       #212121;
+  --muted:      #757575;
+  --border:     #E0E0E0;
+  --radius:     8px;
+}
+
+/* ── Reset ───────────────────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* ── Header ──────────────────────────────────────────────────────────── */
+header {
+  background: var(--accent);
+  color: #fff;
+  padding: 0.75rem 1.5rem;
+}
+
+header h1 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+/* ── Two-column layout ───────────────────────────────────────────────── */
+.layout {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: 1.25rem;
+  max-width: 1100px;
+  margin: 1.25rem auto;
+  padding: 0 1.25rem;
+  align-items: start;
+}
+
+@media (max-width: 700px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── Cards ───────────────────────────────────────────────────────────── */
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  padding: 1.25rem;
+}
+
+.card h2 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  color: var(--text);
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.5rem;
+}
+
+/* Exam card — status left-border */
+.exam-card {
+  border-left: 4px solid transparent;
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  padding: 0.9rem 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.exam-card.overdue   { border-left-color: var(--overdue); }
+.exam-card.upcoming  { border-left-color: var(--upcoming); }
+
+/* ── Progress bar ────────────────────────────────────────────────────── */
+.progress-bar {
+  height: 6px;
+  background: var(--border);
+  border-radius: 3px;
+  margin: 0.5rem 0;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 3px;
+  transition: width 0.3s ease;
+}
+
+/* ── Buttons ─────────────────────────────────────────────────────────── */
+button {
+  font-family: inherit;
+  font-size: 0.875rem;
+  border-radius: var(--radius);
+  cursor: pointer;
+  padding: 0.4rem 0.9rem;
+  border: 2px solid var(--accent);
+  transition: background 0.15s, color 0.15s;
+}
+
+/* Primary (filled) */
+button.primary,
+button[type="submit"] {
+  background: var(--accent);
+  color: #fff;
+}
+
+button.primary:hover,
+button[type="submit"]:hover {
+  background: #3f51b5;
+  border-color: #3f51b5;
+}
+
+/* Outlined (Pause, Reset, secondary actions) */
+button.outlined {
+  background: transparent;
+  color: var(--accent);
+}
+
+button.outlined:hover {
+  background: var(--accent);
+  color: #fff;
+}
+
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Danger / delete button */
+button.delete {
+  border-color: var(--overdue);
+  color: var(--overdue);
+  background: transparent;
+  padding: 0.2rem 0.5rem;
+  font-size: 0.8rem;
+}
+
+button.delete:hover {
+  background: var(--overdue);
+  color: #fff;
+}
+
+/* ── Forms ───────────────────────────────────────────────────────────── */
+.form-row {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+  flex-wrap: wrap;
+}
+
+input[type="text"],
+input[type="date"],
+select {
+  font-family: inherit;
+  font-size: 0.875rem;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: #fff;
+  color: var(--text);
+  flex: 1;
+  min-width: 0;
+}
+
+input:focus,
+select:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+  border-color: transparent;
+}
+
+/* ── Utility ─────────────────────────────────────────────────────────── */
+.empty-state {
+  color: var(--muted);
+  font-size: 0.875rem;
+  text-align: center;
+  padding: 1.5rem 0;
+}
+
+.topic-list {
+  list-style: none;
+  margin-top: 0.5rem;
+}
+
+.topic-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.3rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.topic-list li:last-child {
+  border-bottom: none;
+}
+
+.topic-list li.done > label {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+
+.badge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  background: var(--border);
+  color: var(--muted);
+}
+
+.badge.overdue   { background: #FFCDD2; color: var(--overdue); }
+.badge.upcoming  { background: #FFE0B2; color: var(--upcoming); }
