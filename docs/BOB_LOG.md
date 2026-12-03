@@ -45,3 +45,36 @@ I rejected sessionStorage, IndexedDB and JSON file. Noted a limitation Bob misse
 
 **5. My own contribution & reflection**\
 I made the final decision and recorded it in AGENTS.md in a new 'Data' point.
+
+### Entry 2 – Plan – Planning Study Hub
+**Mode(s) used:** Plan
+**Bobcoins used:** 0.017/50.00 → 0.597/50.00\
+**Evidence:** `screenshots/02*-plan.png`, full chat in `docs/bob-chats/02-plan.md`, result in `docs/PLAN.md`
+
+**1. Task I gave Bob and why**\
+I planned the whole app before writing any code, so later Agent prompts could be small and precise. Instead of one big prompt, I went step by step in one chat:
+1. Overview and file structure (no code, nothing saved)
+2. Follow-up: how the JS files share functions when opening index.html without a server
+3. Data format and function list per file
+4. Acceptance criteria and edge cases
+5. My decisions, design style and testing approach, then save as docs/PLAN.md
+6. Final changes to the plan
+
+**2. What Bob produced**
+- One page with two sections (planner left, timer right), three JS files: storage.js, planner.js, timer.js
+- Data format: one localStorage key with an array of exams; each exam has topics, each topic has a done flag and a session count
+- Function list per file, acceptance criteria and edge cases for every feature, a design style (system font, indigo accent, amber/red status borders), console tests and a manual checklist
+- Bob also asked me validation questions before writing the file
+
+**3. How I checked it**
+- Read each replythoroughly before sending the next prompt
+- Asked about loading the JS files without a server: Bob explained that ES modules are blocked on file:// URLs and recommended plain script tags in order (storage → planner → timer), with a small trade-off (shared global namespace). I'll verify this by double-clicking index.html once code exists.
+- Read the final docs/PLAN.md to confirm it matches what we agreed
+
+**4. What I corrected or rejected**
+- Asked Bob to change the storage test to back up and restore existing data
+- Rejected exam editing for now; kept add and delete
+
+**5. My own contribution & reflection**
+- Decided the features, the build order, and the answers to Bob's questions: overdue highlight for past exams, delete button for topics, deleteTopic in Phase 2
+- Reflection: splitting the plan into several prompts made each answer easier to check, and Bob's validation questions made me think about details (past dates, deleted topics) I wouldn't have considered.
