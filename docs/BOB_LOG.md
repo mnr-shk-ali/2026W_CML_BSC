@@ -221,3 +221,10 @@ The timer is the second main feature. I added "Don't use Node" because of the pr
 
 **5. Reflection**
 - Both fixes came from my own testing, not from Bob. They're small, but writing them myself showed me how the browser's built-in form validation stops a submit before my code runs, and how `&&` only calls `deleteExam()` when `confirm()` returns true.
+
+
+### Entry 7 – Agent – README
+**Mode(s) used:** Agent\
+**Bobcoins (total used):** 2.91/50.00 → 3.12/50.00
+
+Bob drafted the README (description, features, how to run, project structure). I checked it against the app and folders, corrected the inaccurate "style.css – All styles" (some styles are still inline), and added the missing AGENTS.md, docs/ and screenshots/ to the structure. I wrote the "How I used IBM Bob" section myself.

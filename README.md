@@ -20,12 +20,20 @@ That's it — no build step, no server, no dependencies.
 
 ```
 Study-Hub/
-├── index.html      # Page markup and layout
-├── style.css       # All styles
-└── js/
-    ├── storage.js  # localStorage read/write helpers
-    ├── planner.js  # Exam and topic UI (render, add, delete, toggle)
-    └── timer.js    # Pomodoro countdown and session recording
+├── index.html          # Page markup and layout
+├── style.css           # Main styles
+├── README.md           # This file
+├── AGENTS.md           # Project rules for IBM Bob
+├── js/
+│   ├── storage.js      # localStorage read/write helpers
+│   ├── planner.js      # Exam and topic UI (render, add, delete, toggle)
+│   └── timer.js        # Pomodoro countdown and session recording
+├── docs/
+│   ├── PLAN.md         # Plan created with Bob (Plan mode)
+│   ├── BOB_LOG.md      # How I used Bob, entry by entry
+│   ├── TESTING.md      # Test results and bugs fixed
+│   └── bob-chats/      # Saved Bob conversations
+└── screenshots/        # Evidence, one folder per log entry (01-ask to 07-agent)
 ```
 
 ## How I used IBM Bob
