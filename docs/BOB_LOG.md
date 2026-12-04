@@ -194,3 +194,30 @@ The timer is the second main feature. I added "Don't use Node" because of the pr
 - Reviewed every file, compared Bob's summary with the actual code, ran all tests myself.
 - Key ideas I now understand: the timer keeps its state in three variables (running interval, seconds remaining, focus or break); setInterval calls tick() every second and clearInterval stops it; a session is only recorded when a focus phase ends; planner.js checks that populateTopicPicker exists before calling it because timer.js loads afterwards
 - Reflection: asking "how can I test this without waiting?" instead of telling Bob how to do it gave a better solution than I expected (a speed setting instead of just shorter durations). The fast loop also showed me that the timer auto-starts the next phase.
+
+
+### Entry 6 – Manual – My own improvements
+**Mode(s) used:** None (written by me without Bob)\
+**Bobcoins (total used):** 2.91/50.00 → 2.91/50.00\
+**Evidence:** `screenshots/06-manual/*`, commits marked "(manual)"
+
+**1. What I fixed and why**
+- **Required topic name:** in Phase 2 testing I found that empty topic names were silently ignored, while the add-exam form showed a message. I made both forms behave the same.
+- **Delete confirmation:** also found in Phase 2 testing - a misclick on "Delete exam" removed the exam with all its topics and sessions
+
+**2. What changed**
+- planner.js line 89: added `required` to the add-topic input, so the browser blocks the submit and shows "Please fill out this field"
+- planner.js line 216: the delete-exam action now asks `confirm("Delete this exam and all its topics?")` first, and only deletes if I click OK
+
+**3. How I checked it**
+- Empty topic → browser message, nothing added; a normal topic name still works
+- Delete exam → Cancel keeps the exam, OK deletes it
+- Deleting a single topic still works immediately without a dialog
+
+**4. What I'd still improve**
+- Move the inline styles in index.html and planner.js into style.css, and the hard-coded colours into CSS variables
+- Save the timer state so a page reload doesn't reset a running session
+- Allow editable exams (rename, change date)
+
+**5. Reflection**
+- Both fixes came from my own testing, not from Bob. They're small, but writing them myself showed me how the browser's built-in form validation stops a submit before my code runs, and how `&&` only calls `deleteExam()` when `confirm()` returns true.
