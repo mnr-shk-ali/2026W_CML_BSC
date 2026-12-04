@@ -86,7 +86,7 @@ function renderExamCard(exam) {
       '<div class="progress-bar"><div class="progress-fill" style="width:' + pct + '%"></div></div>' +
       topicListHtml +
       '<form class="form-row add-topic-form" data-exam-id="' + exam.id + '">' +
-        '<input type="text" placeholder="Add topic…" aria-label="New topic name" />' +
+        '<input type="text" placeholder="Add topic…" aria-label="New topic name" required />' +
         '<button type="submit">Add</button>' +
       "</form>" +
       '<div style="text-align:right;margin-top:0.5rem">' +
@@ -213,7 +213,7 @@ document.addEventListener("DOMContentLoaded", function () {
       var action  = btn.dataset.action;
       var examId  = btn.dataset.examId;
       var topicId = btn.dataset.topicId;
-      if (action === "delete-exam")  deleteExam(examId);
+      if (action === "delete-exam" && confirm("Delete this exam and all its topics?"))  deleteExam(examId);
       if (action === "delete-topic") deleteTopic(examId, topicId);
     });
 
